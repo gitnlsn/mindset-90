@@ -1,3 +1,11 @@
+"use client";
+
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 const HOTMART_URL = "https://pay.hotmart.com/F104430311M";
 
 interface CTAButtonProps {
@@ -23,6 +31,10 @@ export default function CTAButton({
       href={HOTMART_URL}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "cta_click", cta_label: label });
+      }}
       className={`cta-glow inline-flex flex-col items-center justify-center rounded-xl bg-orange-500 font-bold uppercase tracking-wide text-white transition-all duration-300 hover:bg-orange-400 hover:scale-105 ${sizeClasses} ${className}`}
     >
       <span>{label}</span>

@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 const HOTMART_URL = "https://pay.hotmart.com/F104430311M";
 
 export default function StickyMobileCTA() {
@@ -30,6 +36,10 @@ export default function StickyMobileCTA() {
           href={HOTMART_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "cta_click", cta_label: "Comprar Agora" });
+          }}
           className="cta-glow rounded-lg bg-orange-500 px-6 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-orange-400"
         >
           Comprar Agora
