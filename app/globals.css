@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-navy-950: #070B14;
+  --color-navy-900: #0C1425;
+  --color-navy-800: #111D35;
+  --color-navy-700: #1A2A4A;
+  --color-orange-500: #E8751A;
+  --color-orange-400: #F59E2B;
+  --color-orange-300: #FBBF4E;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--color-navy-950);
+  color: #e2e8f0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Glow animation for CTA buttons */
+@keyframes cta-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(232, 117, 26, 0.4), 0 0 40px rgba(232, 117, 26, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(232, 117, 26, 0.6), 0 0 60px rgba(232, 117, 26, 0.2);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.cta-glow {
+  animation: cta-pulse 2s ease-in-out infinite;
+}
+
+/* Book cover glow */
+.book-glow {
+  filter: drop-shadow(0 0 40px rgba(232, 117, 26, 0.3));
+}
+
+/* Section fade-in animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.animate-hidden {
+  opacity: 0;
+}
+
+/* FAQ details styling */
+details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-orange-500);
+  transition: transform 0.2s ease;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-navy-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange-500);
 }
